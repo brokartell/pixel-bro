@@ -52,7 +52,7 @@ Entwickelt von **Jens Niebisch** für **[Bro Kartell Games](https://bro-kartell.
 
 ## Automatische Updates
 
-- Quelle: `https://github.com/brokartell/brokartell/releases/latest/download/latest.yml` (lädt der Release-Workflow mit hoch)
+- Quelle: `https://github.com/brokartell/pixel-bro/releases/latest/download/latest.yml` (lädt der Release-Workflow mit hoch)
 - Installierte Version (`Uninstall Pixel Bro.exe` liegt neben der EXE): `electron-updater` lädt das neue Setup und installiert es still
 - Portable (`PORTABLE_EXECUTABLE_DIR`) und ZIP: nur Hinweis mit Link auf bro-kartell.com/pixel-bro.html
 - Logik in `updater.js`, Oberfläche in `src/app.js` (Abschnitt „Updates“)
@@ -64,7 +64,7 @@ Entwickelt von **Jens Niebisch** für **[Bro Kartell Games](https://bro-kartell.
 2. In `CHANGELOG.md` einen Abschnitt `## 1.0.3` mit den Neuerungen ergänzen.
 3. Die Änderung in `main` übernehmen (z. B. Pull-Request mergen).
 
-Der Workflow **„Pixel Bro – Release veröffentlichen“** merkt die neue Version, baut Installer,
+Der Workflow **„Pixel Bro – Release veröffentlichen“** (`.github/workflows/release.yml`) merkt die neue Version, baut Installer,
 portable EXE und ZIP und erstellt das GitHub-Release. Ist die Version schon veröffentlicht, passiert nichts.
-Die Download-Links auf der Homepage (`…/releases/latest/download/Pixel-Bro-Setup.exe`)
+Die Download-Links auf der Homepage (`https://github.com/brokartell/pixel-bro/releases/latest/download/Pixel-Bro-Setup.exe`)
 zeigen automatisch auf die neueste Version.
