@@ -4,31 +4,48 @@ const zlib = require('zlib');
 const fs = require('fs');
 const path = require('path');
 
-// Icon von izec313, gezeichnet mit Pixel Bro (16 × 16 Pixel)
+// Icon von izec313, gezeichnet mit Pixel Bro (14 × 14 Pixel; seit 1.11.1 ohne durchsichtigen Rand, damit es in der Taskleiste so groß wirkt wie andere Icons)
 const art = [
-  '................',
-  '..############..',
-  '.#aaaaaaaaaaaa#.',
-  '.#aabbbbbbbbaa#.',
-  '.#abbbbbbbbbba#.',
-  '.#abbsssssbbba#.',
-  '.#abssssssssba#.',
-  '.#absskksskksa#.',
-  '.#abkkkkkkkkka#.',
-  '.#absskksskksa#.',
-  '.#absssssssssa#.',
-  '.#aabssmmmssaa#.',
-  '.#aaabsssssaaa#.',
-  '.#aaaassssaaaa#.',
-  '..############..',
-  '................',
+  '.############.',
+  '#aaaaaaaaaaaa#',
+  '#aabbbbbbbbaa#',
+  '#abbbbbbbbbba#',
+  '#abbsssssbbba#',
+  '#abssssssssba#',
+  '#absskksskksa#',
+  '#abkkkkkkkkka#',
+  '#absskksskksa#',
+  '#absssssssssa#',
+  '#aabssmmmssaa#',
+  '#aaabsssssaaa#',
+  '#aaaassssaaaa#',
+  '.############.',
 ];
 const C = {
   '.': [0, 0, 0, 0], '#': [24, 20, 37, 255], a: [124, 92, 255, 255], b: [255, 122, 198, 255],
   s: [255, 205, 117, 255], k: [20, 20, 30, 255], m: [255, 255, 255, 255],
 };
+const N = art.length; // Rastergröße (14 × 14)
 function px(x, y) {
   return C[art[y][x]];
+}
+/** Farbe eines Zielpixels: ab doppelter Rastergröße genau das Raster (Pixel vergrößert),
+    darunter Mittelwert der überdeckten Rasterpunkte (z. B. 24 px für die Windows-Taskleiste). */
+function sample(x, y, size) {
+  if (size >= 2 * N) { const sc = size / N; return px(Math.floor(x / sc), Math.floor(y / sc)); }
+  const f = N / size, acc = [0, 0, 0, 0];
+  let w = 0;
+  for (let yy = Math.floor(y * f); yy < Math.ceil((y + 1) * f); yy++) {
+    for (let xx = Math.floor(x * f); xx < Math.ceil((x + 1) * f); xx++) {
+      // Anteil, mit dem der Rasterpunkt das Zielpixel überdeckt
+      const ov = (Math.min(xx + 1, (x + 1) * f) - Math.max(xx, x * f)) * (Math.min(yy + 1, (y + 1) * f) - Math.max(yy, y * f));
+      if (ov <= 0) continue;
+      const c = px(xx, yy); const al = c[3] / 255 * ov;
+      acc[0] += c[0] * al; acc[1] += c[1] * al; acc[2] += c[2] * al; acc[3] += c[3] * ov; w += ov;
+    }
+  }
+  const a = acc[3] / w;
+  return a ? [acc[0] / (acc[3] / 255), acc[1] / (acc[3] / 255), acc[2] / (acc[3] / 255), a].map(Math.round) : [0, 0, 0, 0];
 }
 
 function png(size, out) {
@@ -38,12 +55,11 @@ function png(size, out) {
 }
 
 function pngBuffer(size) {
-  const scale = size / 16;
   const raw = Buffer.alloc((size * 4 + 1) * size);
   for (let y = 0; y < size; y++) {
     raw[y * (size * 4 + 1)] = 0;
     for (let x = 0; x < size; x++) {
-      const c = px(Math.floor(x / scale), Math.floor(y / scale));
+      const c = sample(x, y, size);
       raw.set(c, y * (size * 4 + 1) + 1 + x * 4);
     }
   }
