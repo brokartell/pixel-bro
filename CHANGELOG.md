@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.11.4
+- Optionsleiste und Menü Ansicht in gleicher Reihenfolge: Pixelraster, Kachelraster, Mittellinien, Zwiebelhaut, Kachel-Modus
+
 ## 1.11.3
 - Neuer Knopf „Kachelraster“ oben neben Pixelraster und Mittellinien: schaltet das Raster mit der zuletzt gewählten Größe an und aus, Rechtsklick wählt die Größe
 
