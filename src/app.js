@@ -5170,7 +5170,7 @@ function onUpdateStatus(st) {
       updateDismissed = false;
       showUpdateBanner({
         title: t('Version {v} ist bereit', { v: st.version }),
-        text: 'Deine Arbeit wird vorher gesichert. „Später“ installiert beim Schließen.',
+        text: 'Deine Arbeit wird vorher gesichert. „Später“ installiert beim Schließen – danach etwa 20 Sekunden warten, bevor du Pixel Bro wieder öffnest.',
         actions: [
           { label: 'Jetzt neu starten', primary: true, onClick: installUpdateNow },
           { label: 'Später', onClick: () => hideUpdateBanner(true) },
@@ -5196,7 +5196,8 @@ async function installUpdateNow() {
   commitFloat();
   autosaveNow();
   saveSettings();
-  showUpdateBanner({ title: 'Update wird installiert …', text: 'Pixel Bro startet gleich neu.' });
+  showUpdateBanner({ title: 'Update wird installiert …', text: 'Pixel Bro schließt sich gleich und startet nach etwa 20 Sekunden von selbst wieder. Bitte in der Zeit nicht selbst öffnen.' });
+  await new Promise((r) => setTimeout(r, 3000)); // Hinweis lesbar lassen, bevor das Fenster zugeht
   const ok = await nativeApi.installUpdate();
   if (!ok) { hideUpdateBanner(); toast('Update konnte nicht gestartet werden'); }
 }
