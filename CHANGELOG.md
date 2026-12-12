@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.2
+- Statusleiste zeigt die Größe der Auswahl (z. B. „Auswahl 24 × 30 px“), solange etwas ausgewählt oder eingefügt ist
+- Strg + Pfeiltasten verschieben den Bildausschnitt – wie die Scrollleisten
+
 ## 1.11.1
 - Icon ohne durchsichtigen Rand – in der Taskleiste jetzt so groß wie andere Programme
 
