@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.11.3
+- Neuer Knopf „Kachelraster“ oben neben Pixelraster und Mittellinien: schaltet das Raster mit der zuletzt gewählten Größe an und aus, Rechtsklick wählt die Größe
+
 ## 1.11.2
 - Statusleiste zeigt die Größe der Auswahl (z. B. „Auswahl 24 × 30 px“), solange etwas ausgewählt oder eingefügt ist
 - Strg + Pfeiltasten verschieben den Bildausschnitt – wie die Scrollleisten
