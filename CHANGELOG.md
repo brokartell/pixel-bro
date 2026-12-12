@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.5
+- Deutlicherer Hinweis beim Update: Pixel Bro sagt jetzt, dass es sich schließt und nach etwa 20 Sekunden von selbst wieder startet – bitte in der Zeit nicht selbst öffnen. Der Hinweis bleibt lang genug stehen, um ihn zu lesen
+- Bei „Später“ steht dabei, nach dem Schließen etwa 20 Sekunden zu warten, bevor man Pixel Bro wieder öffnet
+
 ## 1.11.4
 - Optionsleiste und Menü Ansicht in gleicher Reihenfolge: Pixelraster, Kachelraster, Mittellinien, Zwiebelhaut, Kachel-Modus
 
