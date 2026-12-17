@@ -16,7 +16,7 @@ Inspiriert von Tools wie Piskel und Pyxel Edit, aber mit frischer, dunkler (oder
   Palette aus Bild, Deckkraft, zuletzt benutzte Farben
 - **Bild:** Größe ändern / skalieren, spiegeln, drehen, Farbe ersetzen, Umriss hinzufügen
 - **Import:** PNG/JPG/GIF als neues Sprite, als Ebene oder Spritesheet in Frames zerlegen
-- **Export:** PNG (skaliert), Spritesheet (horizontal/vertikal/Raster), animiertes GIF
+- **Export:** PNG (skaliert), Spritesheet (horizontal/vertikal/Raster), animiertes GIF, Code für ESP32 / Arduino (1 Bit für drawBitmap oder RGB565 für pushImage, als .h-Datei)
 - **Projekte:** `.pixelbro`-Dateien, Doppelklick im Explorer öffnet sie, automatische Sicherung
 - **Ansicht:** Pixelraster, Mittellinien, Kachelraster, Zwiebelhaut, helles/dunkles Design
 - **Sprachen:** Deutsch und Englisch (Ansicht → English), Wörterbuch in `src/i18n.js`

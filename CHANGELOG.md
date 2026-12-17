@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.12.0 – Als Code exportieren (ESP32 / Arduino)
+- Neu: Datei → Als Code exportieren – Bilder und Animationen als C-Code für Arduino, z. B. ESP32 mit Display (M5StickC Plus2, M5GFX, LovyanGFX, Adafruit GFX, TFT_eSPI)
+- Schwarz-Weiß (1 Bit): 8 Pixel pro Byte, linkes Pixel = höchstes Bit, Zeilen auf volle Bytes aufgefüllt – passt zu drawBitmap; Schwellwert einstellbar, Invertieren
+- Farbe (RGB565): ein uint16_t pro Pixel – passt zu pushImage; Transparenzfarbe für durchsichtige Pixel (Standard 0xF81F)
+- Alle Frames oder eine Animation in einem Export, mit Konstanten für Breite, Höhe, Anzahl Frames und Frame-Dauer
+- Variablenname frei wählbar, Vorschau im gewählten Format, Code kopieren oder als .h-Datei speichern
+
 ## 1.11.5
 - Deutlicherer Hinweis beim Update: Pixel Bro sagt jetzt, dass es sich schließt und nach etwa 20 Sekunden von selbst wieder startet – bitte in der Zeit nicht selbst öffnen. Der Hinweis bleibt lang genug stehen, um ihn zu lesen
 - Bei „Später“ steht dabei, nach dem Schließen etwa 20 Sekunden zu warten, bevor man Pixel Bro wieder öffnet
